@@ -8,9 +8,9 @@ A Streamlit bookstore that combines three databases, each used for what it does 
 
 - **Registration and login** with bcrypt-hashed passwords
 - **Browse books** by genre
-- **Rate books** to build a preference profile
+- **Rate books** from 1 to 5
 - **Manage friends** as relationships in a graph
-- **Recommendations** from two signals: what a user's friends like (Neo4j graph traversal) and the genres and ratings the user prefers
+- **Recommendations** from two signals: what a user's friends like (Neo4j graph traversal) and books in the user's favourite genres ranked by average rating (MongoDB aggregation)
 - **Caching** of frequently read books in Redis
 
 ## Architecture

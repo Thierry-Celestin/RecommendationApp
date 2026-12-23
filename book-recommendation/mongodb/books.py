@@ -3,12 +3,9 @@ from bson import ObjectId
 import json  
 import redis  
 
-# MongoDB connection setup
-username = "followalong"
-password = "Password123"
-cluster_url = "cluster0.3kvom.mongodb.net"
+from config import MONGO_URI, REDIS_HOST, REDIS_PORT, REDIS_USERNAME, REDIS_PASSWORD
 
-MONGO_URI = f"mongodb+srv://{username}:{password}@{cluster_url}/?retryWrites=true&w=majority"
+# MongoDB connection setup
 client = MongoClient(MONGO_URI)
 
 db = client['bookstore']
@@ -16,12 +13,12 @@ books_collection = db['books']
 
 # Redis connection setup
 cache = redis.Redis(
-        host='redis-14334.c80.us-east-1-2.ec2.redns.redis-cloud.com',
-        port=14334,
-        username="default",
-        password="8tETvd68PYW7ItXWRWhwLBo30SrW8XIY",  
-        decode_responses=True
-    )
+    host=REDIS_HOST,
+    port=REDIS_PORT,
+    username=REDIS_USERNAME,
+    password=REDIS_PASSWORD,
+    decode_responses=True,
+)
 
 # Function to add a new book
 def add_book(title, author, genre, reviews=[]):

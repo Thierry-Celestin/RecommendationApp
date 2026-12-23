@@ -4,12 +4,9 @@ from bson import ObjectId
 from neo4j import GraphDatabase  
 import bcrypt  
 
-# MongoDB connection setup
-username = "followalong"
-password = "Password123"
-cluster_url = "cluster0.3kvom.mongodb.net"
+from config import MONGO_URI, NEO4J_URI, NEO4J_USERNAME, NEO4J_PASSWORD
 
-MONGO_URI = f"mongodb+srv://{username}:{password}@{cluster_url}/?retryWrites=true&w=majority"
+# MongoDB connection setup
 client = MongoClient(MONGO_URI)
 
 db = client['bookstore']
@@ -17,11 +14,6 @@ users_collection = db['users']
 
 # Ensure the email field is unique
 users_collection.create_index("email", unique=True)
-
-# Neo4j connection setup
-NEO4J_URI = "neo4j+s://808ff9fb.databases.neo4j.io"
-NEO4J_USERNAME = "neo4j"
-NEO4J_PASSWORD = "pqU2r5MX1hNiHUBDM7_MNdu_zJX3P6Miu2rMMn96jqs"
 
 driver = GraphDatabase.driver(NEO4J_URI, auth=(NEO4J_USERNAME, NEO4J_PASSWORD))
 

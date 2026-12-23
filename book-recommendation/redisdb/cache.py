@@ -1,13 +1,14 @@
 import redis
+from config import REDIS_HOST, REDIS_PORT, REDIS_USERNAME, REDIS_PASSWORD
 
 try:
     # Replace with your actual Redis host, port, and password
    cache = redis.Redis(
-        host='redis-14334.c80.us-east-1-2.ec2.redns.redis-cloud.com',
-        port=14334,
-        username="default",
-        password="8tETvd68PYW7ItXWRWhwLBo30SrW8XIY",  
-        decode_responses=True
+        host=REDIS_HOST,
+        port=REDIS_PORT,
+        username=REDIS_USERNAME,
+        password=REDIS_PASSWORD,
+        decode_responses=True,
     )
 
     # Test connection

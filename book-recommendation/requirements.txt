@@ -1,3 +1,7 @@
+streamlit
 pymongo==3.12.1
+dnspython
 neo4j==5.0.0
 redis==4.3.1
+bcrypt
+python-dotenv
